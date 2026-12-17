@@ -55,3 +55,9 @@ jobs:
 
       - name: Run tests
         run: bun run test
+
+      - name: Build Worker
+        run: bun run build
+
+      - name: Validate deployment output
+        run: bunx --no-install cf deploy --prebuilt --dry-run

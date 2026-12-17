@@ -7,6 +7,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   plugins: [tailwindcss(), sveltekit({ ...svelteOptions, adapter: adapter({}) })],
   test: {
+    globalSetup: ['./vitest-routes.ts'],
     include: ['src/**/*.{test,spec}.{js,ts}'],
     environment: 'jsdom',
     globals: true,

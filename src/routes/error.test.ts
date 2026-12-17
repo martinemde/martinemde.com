@@ -40,7 +40,7 @@ describe('Kit render error boundary', () => {
     const props = {
       page,
       components: [],
-      tree: { component: RenderFailure, error: ErrorPage, data: {} },
+      tree: { component: RenderFailure, error: ErrorPage, data: {}, guarded: true },
       form: null,
       error: undefined,
       onerror

@@ -1,8 +1,15 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, inject } from 'vitest';
 import { GET } from './+server';
-import { routes } from '$app/manifest';
+import type { ManifestRoute } from '$app/manifest';
+
 import { getAllPosts, type PostMetadata } from '#lib/utils/posts.ts';
 import { getPostLastModified, getStaticPaths } from '#lib/utils/sitemap.ts';
+
+declare module 'vitest' {
+  export interface ProvidedContext {
+    routes: ManifestRoute[];
+  }
+}
 
 vi.mock('$app/env/public', () => ({
   PUBLIC_APP_URL: 'https://example.com'
@@ -94,6 +101,7 @@ describe('Sitemap', () => {
 
     it('should discover exactly the indexable static pages in the Kit manifest', () => {
       // Use Kit's independent route inventory, not the same glob as the utility.
+      const routes = inject('routes');
       const expected = routes
         .filter((route) => route.page && !route.id.includes('['))
         .map((route) => route.id.replace(/\/\([^/]*\)/g, '') || '/')
